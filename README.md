@@ -75,8 +75,6 @@ flowchart LR
 ## Repo layout
 
 ```
-DEMO_RUNBOOK.md              Presenter script, timings, expected numbers, fallback
-TALK_TRACK.md                What to say, click and point at in each act; Q&A and recovery
 standards/                   Card data standards (shown in Act 2b)
 landing/                     The two messy CSVs + offer terms PDF
 docs/pipeline_flow.md        Data engineering runbook (source of the Act 4 fix)
@@ -91,7 +89,6 @@ reports/live/                Output of the live run (git-ignored)
 
 1. Open this folder in Cortex Code (IDE or CLI) so the skills in `.cortex/skills/` load. Running from Snowsight hasn't been verified.
 2. Reset: `EXECUTE IMMEDIATE FROM @CARD_DB_COLLAB.LAB_REWARDS.PUBLISHED_SQL/99_reset_demo.sql;` then `rm -f reports/live/*`.
-3. Follow `DEMO_RUNBOOK.md` act by act, with `TALK_TRACK.md` open for the script.
-4. If anything goes wrong, open `reports/backup/*.html` and query `CARD_DB_COLLAB.LAB_REWARDS_BACKUP`.
+3. If anything goes wrong, open `reports/backup/*.html` and query `CARD_DB_COLLAB.LAB_REWARDS_BACKUP`.
 
 **Requires:** a Snowflake account with `CARD_DB`, `CARD_DB_COLLAB` and warehouse `CARD_DEMO_WH` (Small) set up, plus Python 3 for the local renderers.
