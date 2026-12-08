@@ -1,0 +1,8 @@
+{
+  "headline": "The holiday spend bonus worked: eligible test accounts grew qualifying spend 10.7% more than control, adding $470,930 of incremental spend for $45,800 in bonuses. But low-FICO responders breached the risk guardrail.",
+  "data_check": "The Black Friday to Cyber Monday loads ran at 66.3% to 77.7% of normal volume because the online (AUTH_CNP) processor file missed the nightly cutoff. Loading the 4 late files into the lab recovered the missing spend: 916 customers earned the bonus, not 885, and incremental spend is $470,930, not $436,042.",
+  "spend": "Test accounts went from $1,108 to $1,269 per account while control rose from $1,105 to $1,143. After removing the seasonal lift seen in control, the offer added $123 per eligible account.",
+  "channel": "App push drove the highest response rate at 38.9%, ahead of email at 28.1% and direct mail at 18.1%. App push also produced the most engaged customers (416).",
+  "risk": "Low-FICO responders reached a 10.6% new 30+ DPD rate versus 5.0% for control, a 2.1x ratio that breaches the 1.5x guardrail. Their utilization averaged 68% versus 50% for control. Higher-FICO responders were well within the guardrail at 0.5x.",
+  "recommendation": "Scale the offer through app push for higher-FICO customers, and exclude or cap low-FICO accounts in the next wave until risk partners review the 2.1x delinquency signal. Ask data engineering to confirm the AUTH_CNP backfill."
+}

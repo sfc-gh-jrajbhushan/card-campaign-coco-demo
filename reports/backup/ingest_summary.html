@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingestion Summary - BACKUP_RUN</title>
+<!-- ingest_summary_template.html v1.0 - layout is fixed; only placeholders change between runs -->
+<style>
+  :root { --navy:#0b2d52; --blue:#1f6fb2; --teal:#1a8a7a; --red:#c0392b; --amber:#b9770e; --grey:#5f6b7a; --line:#dde3ea; --bg:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#1d2733; background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 32px 40px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:14px; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:26px; color:var(--navy); }
+  .sub { color:var(--grey); font-size:13px; margin-top:4px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .badge.synthetic { background:#e8eef5; color:var(--navy); }
+  .badge.OK { background:#e6f4f1; color:var(--teal); }
+  .badge.REPAIRED { background:#e8f0fa; color:var(--blue); }
+  .badge.NEEDS_REVIEW { background:#fdf3e1; color:var(--amber); }
+  .badge.FAILED { background:#fdecea; color:var(--red); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .kpi .label { font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--navy); margin-top:6px; }
+  .kpi.rej .value { color:var(--red); } .kpi.flag .value { color:var(--amber); } .kpi.rep .value { color:var(--blue); }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:16px; }
+  h2 { margin:0 0 4px; font-size:17px; color:var(--navy); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .meta { font-size:13px; color:var(--grey); }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:14px 0; }
+  .flow div { background:var(--bg); border-radius:6px; padding:10px; font-size:12.5px; color:var(--grey); }
+  .flow b { display:block; font-size:20px; color:var(--navy); }
+  .decisions { background:#f8fafc; border-left:4px solid var(--blue); padding:10px 14px; font-size:13.5px; line-height:1.5; margin:10px 0 14px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin:0 0 8px; }
+  .col.rep h3 { color:var(--blue); } .col.flag h3 { color:var(--amber); } .col.rej h3 { color:var(--red); }
+  .item { display:grid; grid-template-columns:1fr 70px; gap:6px; align-items:center; font-size:13px; margin-bottom:6px; }
+  .item .track { grid-column:1 / span 2; background:#eef2f6; height:6px; border-radius:3px; }
+  .item .fill { height:6px; border-radius:3px; }
+  .rep .fill { background:var(--blue); } .flag .fill { background:var(--amber); } .rej .fill { background:var(--red); }
+  .item .n { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  .none { font-size:13px; color:var(--grey); font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--grey); border-bottom:2px solid var(--line); padding:7px 6px; }
+  td { border-bottom:1px solid var(--line); padding:7px 6px; vertical-align:top; }
+  td code { font-size:11.5px; color:#3b4856; word-break:break-all; }
+  .tablewrap { overflow-x:auto; }
+  footer { margin-top:18px; font-size:11.5px; color:var(--grey); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Ingestion Summary</h1>
+    <div class="sub">Run BACKUP_RUN  |  Standards: CARD_DB_COLLAB.LAB_REWARDS rule functions</div>
+  </div>
+  <div style="text-align:right">
+    <span class="badge synthetic">SYNTHETIC DATA</span>
+    <div class="sub">Generated 2026-12-08 06:28 -08:00</div>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Files</div><div class="value">2</div></div>
+  <div class="kpi"><div class="label">Rows read</div><div class="value">6,221</div></div>
+  <div class="kpi"><div class="label">Rows loaded</div><div class="value">6,178</div></div>
+  <div class="kpi rep"><div class="label">Rows repaired</div><div class="value">6,178</div></div>
+  <div class="kpi flag"><div class="label">Rows flagged</div><div class="value">244</div></div>
+  <div class="kpi rej"><div class="label">Rows rejected</div><div class="value">43</div></div>
+</div>
+
+
+<section>
+  <h2>campaign_targets.csv <span class="badge REPAIRED">REPAIRED</span></h2>
+  <div class="meta">Loaded to LAB_REWARDS_BACKUP.CAMPAIGN_TARGETS  |  Match to production accounts: 100%</div>
+  <div class="flow">
+    <div><b>5,012</b>read</div>
+    <div><b>4,991</b>loaded</div>
+    <div><b>4,991</b>repaired</div>
+    <div><b>185</b>flagged</div>
+    <div><b>21</b>rejected</div>
+  </div>
+  <div class="decisions"><b>Decisions made:</b> Dates in 5 formats standardized (slash dates are MM/DD; no ambiguity because all days &gt; 12). Full card numbers masked to last 4; card last 4 matches production for 100% of loaded rows. 20 channel spellings mapped to 4 codes. Eligibility rules E1-E3 from Holiday_Offer_Terms.pdf applied using CARD_DB.CARD_CORE_TB.CARD_ACCOUNTS and the Oct 31 statement in CARD_CORE_TB.</div>
+  <div class="cols">
+    <div class='col rep'><h3>Repaired by standard rules</h3><div class='item'><span>Card numbers masked</span><span class='n'>4,833</span><div class='track'><div class='fill' style='width:100%'></div></div></div><div class='item'><span>Channels standardized</span><span class='n'>4,196</span><div class='track'><div class='fill' style='width:87%'></div></div></div><div class='item'><span>Flags standardized</span><span class='n'>3,970</span><div class='track'><div class='fill' style='width:82%'></div></div></div><div class='item'><span>Groups standardized</span><span class='n'>3,965</span><div class='track'><div class='fill' style='width:82%'></div></div></div><div class='item'><span>Dates standardized</span><span class='n'>3,751</span><div class='track'><div class='fill' style='width:78%'></div></div></div></div>
+    <div class='col flag'><h3>Flagged by business rules</h3><div class='item'><span>E3: 30+ days past due at launch</span><span class='n'>147</span><div class='track'><div class='fill' style='width:100%'></div></div></div><div class='item'><span>E2: open less than 6 months</span><span class='n'>38</span><div class='track'><div class='fill' style='width:26%'></div></div></div></div>
+    <div class='col rej'><h3>Rejected</h3><div class='item'><span>Duplicate row</span><span class='n'>12</span><div class='track'><div class='fill' style='width:100%'></div></div></div><div class='item'><span>Invalid card number (Luhn check)</span><span class='n'>9</span><div class='track'><div class='fill' style='width:75%'></div></div></div></div>
+  </div>
+</section>
+<section>
+  <h2>offer_responses.csv <span class="badge REPAIRED">REPAIRED</span></h2>
+  <div class="meta">Loaded to LAB_REWARDS_BACKUP.OFFER_RESPONSES  |  Match to production accounts: 100%</div>
+  <div class="flow">
+    <div><b>1,209</b>read</div>
+    <div><b>1,187</b>loaded</div>
+    <div><b>1,187</b>repaired</div>
+    <div><b>59</b>flagged</div>
+    <div><b>22</b>rejected</div>
+  </div>
+  <div class="decisions"><b>Decisions made:</b> Headers did not match the standard (Acct Num, Offer Cd, Resp Dt, Resp Method); mapped by content. Account ids matched 0% of production as delivered: Excel had stripped the leading zeros. Restored to 10 digits and the match rate rose to 100%. Call-center rows use DD/MM/YYYY: 54 dates can only be DD/MM (day &gt; 12), so the 178 ambiguous slash dates were read as DD/MM. Duplicates keep the earliest valid response.</div>
+  <div class="cols">
+    <div class='col rep'><h3>Repaired by standard rules</h3><div class='item'><span>Account ids: leading zeros restored</span><span class='n'>1,187</span><div class='track'><div class='fill' style='width:100%'></div></div></div><div class='item'><span>Methods standardized</span><span class='n'>782</span><div class='track'><div class='fill' style='width:66%'></div></div></div><div class='item'><span>Dates read as DD/MM (call center)</span><span class='n'>230</span><div class='track'><div class='fill' style='width:19%'></div></div></div></div>
+    <div class='col flag'><h3>Flagged by business rules</h3><div class='item'><span>Responder&#x27;s account is ineligible</span><span class='n'>59</span><div class='track'><div class='fill' style='width:100%'></div></div></div></div>
+    <div class='col rej'><h3>Rejected</h3><div class='item'><span>Account not in target list</span><span class='n'>9</span><div class='track'><div class='fill' style='width:100%'></div></div></div><div class='item'><span>Duplicate response</span><span class='n'>8</span><div class='track'><div class='fill' style='width:89%'></div></div></div><div class='item'><span>Unusable date</span><span class='n'>5</span><div class='track'><div class='fill' style='width:56%'></div></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Rejected row samples</h2>
+  <div class="meta" style="margin-bottom:8px">Up to 2 examples per reason. Card numbers are masked; full numbers are never stored. All rejects: LAB_REWARDS.INGEST_REJECTS.</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Row</th><th>Reason</th><th>Original values (masked)</th></tr></thead>
+    <tbody><tr><td>campaign_targets.csv</td><td>865</td><td>Duplicate row</td><td><code>{&quot;Account Number&quot;: &quot;0000930477&quot;, &quot;Card&quot;: &quot;XXXX-XXXX-XXXX-7079&quot;, &quot;Channel&quot;: &quot;holdout&quot;, &quot;Email OK&quot;: &quot;1&quot;, &quot;Group&quot;: &quot;Holdout&quot;, &quot;Offer&quot;: &quot;HOL26_CTRL&quot;, &quot;Selected On&quot;: &quot;25-Oct-26&quot;}</code></td></tr><tr><td>campaign_targets.csv</td><td>1555</td><td>Duplicate row</td><td><code>{&quot;Account Number&quot;: &quot;0000722138&quot;, &quot;Card&quot;: &quot;XXXX-XXXX-XXXX-5832&quot;, &quot;Channel&quot;: &quot;Control&quot;, &quot;Email OK&quot;: &quot;TRUE&quot;, &quot;Group&quot;: &quot;C&quot;, &quot;Offer&quot;: &quot;HOL26_CTRL&quot;, &quot;Selected On&quot;: &quot;10/27/2026&quot;}</code></td></tr><tr><td>campaign_targets.csv</td><td>912</td><td>Invalid card number (Luhn check)</td><td><code>{&quot;Account Number&quot;: &quot;0000621999&quot;, &quot;Card&quot;: &quot;INVALID-XXXX-9178&quot;, &quot;Channel&quot;: &quot;Email&quot;, &quot;Email OK&quot;: &quot;1&quot;, &quot;Group&quot;: &quot;T&quot;, &quot;Offer&quot;: &quot;HOL26_A&quot;, &quot;Selected On&quot;: &quot;10/25/2026&quot;}</code></td></tr><tr><td>campaign_targets.csv</td><td>975</td><td>Invalid card number (Luhn check)</td><td><code>{&quot;Account Number&quot;: &quot;0001002249&quot;, &quot;Card&quot;: &quot;INVALID-XXXX-9999&quot;, &quot;Channel&quot;: &quot;email&quot;, &quot;Email OK&quot;: &quot;Yes&quot;, &quot;Group&quot;: &quot;TEST&quot;, &quot;Offer&quot;: &quot;HOL26_A&quot;, &quot;Selected On&quot;: &quot;2026-10-25&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>444</td><td>Duplicate response</td><td><code>{&quot;Acct Num&quot;: &quot;923831&quot;, &quot;Offer Cd&quot;: &quot;HOL26_B&quot;, &quot;Resp Dt&quot;: &quot;2026-11-14&quot;, &quot;Resp Method&quot;: &quot;WEB&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>566</td><td>Duplicate response</td><td><code>{&quot;Acct Num&quot;: &quot;991534&quot;, &quot;Offer Cd&quot;: &quot;HOL26_A&quot;, &quot;Resp Dt&quot;: &quot;2026-11-01&quot;, &quot;Resp Method&quot;: &quot;Mobile&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>165</td><td>Account not in target list</td><td><code>{&quot;Acct Num&quot;: &quot;465481&quot;, &quot;Offer Cd&quot;: &quot;HOL26_B&quot;, &quot;Resp Dt&quot;: &quot;2026-11-20&quot;, &quot;Resp Method&quot;: &quot;app&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>209</td><td>Account not in target list</td><td><code>{&quot;Acct Num&quot;: &quot;683100&quot;, &quot;Offer Cd&quot;: &quot;HOL26_A&quot;, &quot;Resp Dt&quot;: &quot;2026-11-07&quot;, &quot;Resp Method&quot;: &quot;web&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>542</td><td>Unusable date</td><td><code>{&quot;Acct Num&quot;: &quot;1055207&quot;, &quot;Offer Cd&quot;: &quot;HOL26_B&quot;, &quot;Resp Dt&quot;: &quot;N/A&quot;, &quot;Resp Method&quot;: &quot;Online&quot;}</code></td></tr><tr><td>offer_responses.csv</td><td>729</td><td>Unusable date</td><td><code>{&quot;Acct Num&quot;: &quot;750473&quot;, &quot;Offer Cd&quot;: &quot;HOL26_C&quot;, &quot;Resp Dt&quot;: &quot;TBD&quot;, &quot;Resp Method&quot;: &quot;Mobile&quot;}</code></td></tr></tbody>
+  </table></div>
+</section>
+
+<footer>All counts read from CARD_DB_COLLAB.LAB_REWARDS.INGEST_LOG and INGEST_REJECTS. Template ingest_summary_template.html v1.0. Synthetic demo data.</footer>
+
+</div>
+</body>
+</html>

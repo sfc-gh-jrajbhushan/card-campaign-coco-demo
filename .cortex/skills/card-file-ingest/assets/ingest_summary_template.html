@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingestion Summary - {{RUN_ID}}</title>
+<!-- ingest_summary_template.html v1.0 - layout is fixed; only placeholders change between runs -->
+<style>
+  :root { --navy:#0b2d52; --blue:#1f6fb2; --teal:#1a8a7a; --red:#c0392b; --amber:#b9770e; --grey:#5f6b7a; --line:#dde3ea; --bg:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#1d2733; background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 32px 40px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:14px; flex-wrap:wrap; gap:8px; }
+  h1 { margin:0; font-size:26px; color:var(--navy); }
+  .sub { color:var(--grey); font-size:13px; margin-top:4px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .badge.synthetic { background:#e8eef5; color:var(--navy); }
+  .badge.OK { background:#e6f4f1; color:var(--teal); }
+  .badge.REPAIRED { background:#e8f0fa; color:var(--blue); }
+  .badge.NEEDS_REVIEW { background:#fdf3e1; color:var(--amber); }
+  .badge.FAILED { background:#fdecea; color:var(--red); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .kpi .label { font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--navy); margin-top:6px; }
+  .kpi.rej .value { color:var(--red); } .kpi.flag .value { color:var(--amber); } .kpi.rep .value { color:var(--blue); }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:16px; }
+  h2 { margin:0 0 4px; font-size:17px; color:var(--navy); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .meta { font-size:13px; color:var(--grey); }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:14px 0; }
+  .flow div { background:var(--bg); border-radius:6px; padding:10px; font-size:12.5px; color:var(--grey); }
+  .flow b { display:block; font-size:20px; color:var(--navy); }
+  .decisions { background:#f8fafc; border-left:4px solid var(--blue); padding:10px 14px; font-size:13.5px; line-height:1.5; margin:10px 0 14px; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin:0 0 8px; }
+  .col.rep h3 { color:var(--blue); } .col.flag h3 { color:var(--amber); } .col.rej h3 { color:var(--red); }
+  .item { display:grid; grid-template-columns:1fr 70px; gap:6px; align-items:center; font-size:13px; margin-bottom:6px; }
+  .item .track { grid-column:1 / span 2; background:#eef2f6; height:6px; border-radius:3px; }
+  .item .fill { height:6px; border-radius:3px; }
+  .rep .fill { background:var(--blue); } .flag .fill { background:var(--amber); } .rej .fill { background:var(--red); }
+  .item .n { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  .none { font-size:13px; color:var(--grey); font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--grey); border-bottom:2px solid var(--line); padding:7px 6px; }
+  td { border-bottom:1px solid var(--line); padding:7px 6px; vertical-align:top; }
+  td code { font-size:11.5px; color:#3b4856; word-break:break-all; }
+  .tablewrap { overflow-x:auto; }
+  footer { margin-top:18px; font-size:11.5px; color:var(--grey); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Ingestion Summary</h1>
+    <div class="sub">Run {{RUN_ID}}  |  Standards: CARD_DB_COLLAB.LAB_REWARDS rule functions</div>
+  </div>
+  <div style="text-align:right">
+    <span class="badge synthetic">SYNTHETIC DATA</span>
+    <div class="sub">Generated {{GENERATED_AT}}</div>
+  </div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Files</div><div class="value">{{FILE_COUNT}}</div></div>
+  <div class="kpi"><div class="label">Rows read</div><div class="value">{{ROWS_READ}}</div></div>
+  <div class="kpi"><div class="label">Rows loaded</div><div class="value">{{ROWS_LOADED}}</div></div>
+  <div class="kpi rep"><div class="label">Rows repaired</div><div class="value">{{ROWS_REPAIRED}}</div></div>
+  <div class="kpi flag"><div class="label">Rows flagged</div><div class="value">{{ROWS_FLAGGED}}</div></div>
+  <div class="kpi rej"><div class="label">Rows rejected</div><div class="value">{{ROWS_REJECTED}}</div></div>
+</div>
+
+{{FILE_SECTIONS}}
+
+<section>
+  <h2>Rejected row samples</h2>
+  <div class="meta" style="margin-bottom:8px">Up to 2 examples per reason. Card numbers are masked; full numbers are never stored. All rejects: LAB_REWARDS.INGEST_REJECTS.</div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Row</th><th>Reason</th><th>Original values (masked)</th></tr></thead>
+    <tbody>{{REJECT_ROWS}}</tbody>
+  </table></div>
+</section>
+
+<footer>{{FOOTER}}</footer>
+
+</div>
+</body>
+</html>

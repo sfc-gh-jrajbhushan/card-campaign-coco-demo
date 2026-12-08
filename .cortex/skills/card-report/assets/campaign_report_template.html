@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<!-- campaign_report_template.html v1.1 - layout is fixed; only placeholders change between runs -->
+<style>
+  :root { --navy:#0b2d52; --blue:#1f6fb2; --teal:#1a8a7a; --red:#c0392b; --amber:#b9770e; --grey:#5f6b7a; --line:#dde3ea; --bg:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#1d2733; background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 32px 40px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:14px; }
+  h1 { margin:0; font-size:26px; color:var(--navy); }
+  .sub { color:var(--grey); font-size:13px; margin-top:4px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .badge.synthetic { background:#e8eef5; color:var(--navy); }
+  .badge.breach { background:#fdecea; color:var(--red); }
+  .badge.ok { background:#e6f4f1; color:var(--teal); }
+  .headline { margin:20px 0; background:#fff; border-left:5px solid var(--blue); padding:14px 18px; font-size:16px; line-height:1.5; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .kpi .label { font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--navy); margin-top:6px; }
+  .kpi .note { font-size:12px; color:var(--grey); margin-top:4px; }
+  .kpi.alert { border-color:#f2b8b1; background:#fff8f7; }
+  .kpi.alert .value { color:var(--red); }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:16px; }
+  h2 { margin:0 0 4px; font-size:17px; color:var(--navy); }
+  .commentary { color:#2d3a48; font-size:14px; line-height:1.5; margin:6px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--grey); border-bottom:2px solid var(--line); padding:8px 6px; }
+  td { border-bottom:1px solid var(--line); padding:8px 6px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar { height:10px; background:var(--blue); border-radius:5px; display:inline-block; vertical-align:middle; }
+  .bars { display:grid; grid-template-columns:150px 1fr 90px; gap:8px 12px; align-items:center; font-size:13.5px; }
+  .bars .track { background:#eef2f6; border-radius:6px; height:22px; }
+  .bars .fill { height:22px; border-radius:6px; }
+  .fill.test { background:var(--blue); } .fill.control { background:#9fb3c8; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:0 16px; }
+  .two section, .kpi { min-width:0; }
+  .tablewrap { overflow-x:auto; }
+  .reco { border-left:5px solid var(--amber); }
+  .defs td:first-child { white-space:nowrap; font-weight:600; color:var(--navy); width:240px; }
+  .dq { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; font-size:13px; }
+  .dq div { background:var(--bg); border-radius:6px; padding:10px; }
+  .dq b { display:block; font-size:18px; color:var(--navy); }
+  footer { margin-top:18px; font-size:11.5px; color:var(--grey); }
+  .datacheck { border-left:5px solid var(--teal); }
+  .datacheck.issue { border-left-color:var(--red); }
+  .badge.fixed { background:#e6f4f1; color:var(--teal); }
+  .badge.healthy { background:#e6f4f1; color:var(--teal); }
+  .badge.issue { background:#fdecea; color:var(--red); }
+  .ba { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:12px 0 14px; }
+  .ba div { background:var(--bg); border-radius:6px; padding:10px 12px; font-size:12.5px; color:var(--grey); }
+  .ba .from { text-decoration:line-through; color:#98a3b0; font-size:14px; }
+  .ba .to { font-size:20px; font-weight:700; color:var(--navy); }
+  .ba .delta { color:var(--teal); font-weight:700; font-size:12.5px; }
+  .dcnote { font-size:12px; color:var(--grey); margin-top:8px; }
+  td.low { color:var(--red); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>{{TITLE}}</h1>
+    <div class="sub">{{SUBTITLE}}</div>
+  </div>
+  <div style="text-align:right">
+    <span class="badge synthetic">SYNTHETIC DATA</span>
+    <div class="sub">Generated {{GENERATED_AT}}</div>
+  </div>
+</header>
+
+<div class="headline">{{COMMENTARY_HEADLINE}}</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Spend lift</div><div class="value">{{KPI_SPEND_LIFT}}</div><div class="note">vs control, Nov over Oct</div></div>
+  <div class="kpi"><div class="label">Incremental spend</div><div class="value">{{KPI_TOTAL_INCREMENTAL}}</div><div class="note">{{KPI_INCREMENTAL_PER_ACCOUNT}} per eligible account</div></div>
+  <div class="kpi"><div class="label">Return on bonus</div><div class="value">{{KPI_RETURN_ON_BONUS}}</div><div class="note">spend per bonus dollar</div></div>
+  <div class="kpi {{KPI_RISK_CLASS}}"><div class="label">Risk guardrail</div><div class="value">{{KPI_RISK_STATUS}}</div><div class="note">{{KPI_RISK_NOTE}}</div></div>
+  <div class="kpi"><div class="label">Response rate</div><div class="value">{{KPI_RESPONSE_RATE}}</div><div class="note">{{KPI_ENROLLED}} of {{KPI_ELIGIBLE_TEST}} eligible</div></div>
+  <div class="kpi"><div class="label">Engaged customers</div><div class="value">{{KPI_ENGAGED}}</div><div class="note">{{KPI_ENGAGEMENT_RATE}} of enrolled hit $500</div></div>
+  <div class="kpi"><div class="label">Bonus cost</div><div class="value">{{KPI_BONUS_COST}}</div><div class="note">$50 per engaged customer</div></div>
+  <div class="kpi"><div class="label">Excluded as ineligible</div><div class="value">{{KPI_INELIGIBLE}}</div><div class="note">failed PDF rules E1-E3</div></div>
+</div>
+
+<section class="datacheck {{DC_CLASS}}">
+  <h2>Data check <span class="badge {{DC_BADGE_CLASS}}">{{DC_BADGE_TEXT}}</span></h2>
+  <div class="commentary">{{COMMENTARY_DATA_CHECK}}</div>
+  {{DC_BODY}}
+</section>
+
+<section>
+  <h2>Spend: test vs control</h2>
+  <div class="commentary">{{COMMENTARY_SPEND}}</div>
+  <div class="bars">
+    {{SPEND_BARS}}
+  </div>
+</section>
+
+<div class="two">
+  <section>
+    <h2>Channel performance</h2>
+    <div class="commentary">{{COMMENTARY_CHANNEL}}</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Channel</th><th class="num">Eligible</th><th class="num">Enrolled</th><th>Response rate</th><th class="num">Engaged</th><th class="num">Bonus cost</th></tr></thead>
+      <tbody>{{CHANNEL_ROWS}}</tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Risk guardrail <span class="badge {{RISK_BADGE_CLASS}}">{{RISK_BADGE_TEXT}}</span></h2>
+    <div class="commentary">{{COMMENTARY_RISK}}</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>FICO tier</th><th class="num">Responder new 30+ DPD</th><th class="num">Control</th><th class="num">Ratio</th><th class="num">Util. resp / ctrl</th><th>Status</th></tr></thead>
+      <tbody>{{RISK_ROWS}}</tbody>
+    </table></div>
+    <div class="sub" style="margin-top:8px">Breach rule (PDF section 6): responder rate more than {{RISK_THRESHOLD}} the control rate in any FICO tier.</div>
+  </section>
+</div>
+
+<section class="reco">
+  <h2>Recommendation</h2>
+  <div class="commentary">{{COMMENTARY_RECOMMENDATION}}</div>
+</section>
+
+<section>
+  <h2>Data quality</h2>
+  <div class="dq">
+    <div><b>{{DQ_FILES}}</b>files ingested</div>
+    <div><b>{{DQ_ROWS_LOADED}}</b>rows loaded</div>
+    <div><b>{{DQ_ROWS_REJECTED}}</b>rows rejected</div>
+    <div><b>{{DQ_ROWS_FLAGGED}}</b>rows flagged by business rules</div>
+  </div>
+</section>
+
+<section>
+  <h2>Definitions</h2>
+  <div class="sub" style="margin-bottom:8px">Read from semantic view {{SEMANTIC_VIEW}} - the same definitions used for every number above.</div>
+  <table class="defs"><tbody>{{DEFINITION_ROWS}}</tbody></table>
+</section>
+
+<footer>
+  {{FOOTER}}
+</footer>
+
+</div>
+</body>
+</html>

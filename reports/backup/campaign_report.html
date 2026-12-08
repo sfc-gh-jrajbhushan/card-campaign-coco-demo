@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Spend Bonus 2026 - Campaign Readout</title>
+<!-- campaign_report_template.html v1.1 - layout is fixed; only placeholders change between runs -->
+<style>
+  :root { --navy:#0b2d52; --blue:#1f6fb2; --teal:#1a8a7a; --red:#c0392b; --amber:#b9770e; --grey:#5f6b7a; --line:#dde3ea; --bg:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#1d2733; background:var(--bg); }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 32px 40px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:14px; }
+  h1 { margin:0; font-size:26px; color:var(--navy); }
+  .sub { color:var(--grey); font-size:13px; margin-top:4px; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .badge.synthetic { background:#e8eef5; color:var(--navy); }
+  .badge.breach { background:#fdecea; color:var(--red); }
+  .badge.ok { background:#e6f4f1; color:var(--teal); }
+  .headline { margin:20px 0; background:#fff; border-left:5px solid var(--blue); padding:14px 18px; font-size:16px; line-height:1.5; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  .kpi .label { font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--navy); margin-top:6px; }
+  .kpi .note { font-size:12px; color:var(--grey); margin-top:4px; }
+  .kpi.alert { border-color:#f2b8b1; background:#fff8f7; }
+  .kpi.alert .value { color:var(--red); }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:16px; }
+  h2 { margin:0 0 4px; font-size:17px; color:var(--navy); }
+  .commentary { color:#2d3a48; font-size:14px; line-height:1.5; margin:6px 0 14px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; color:var(--grey); border-bottom:2px solid var(--line); padding:8px 6px; }
+  td { border-bottom:1px solid var(--line); padding:8px 6px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .bar { height:10px; background:var(--blue); border-radius:5px; display:inline-block; vertical-align:middle; }
+  .bars { display:grid; grid-template-columns:150px 1fr 90px; gap:8px 12px; align-items:center; font-size:13.5px; }
+  .bars .track { background:#eef2f6; border-radius:6px; height:22px; }
+  .bars .fill { height:22px; border-radius:6px; }
+  .fill.test { background:var(--blue); } .fill.control { background:#9fb3c8; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(460px,1fr)); gap:0 16px; }
+  .two section, .kpi { min-width:0; }
+  .tablewrap { overflow-x:auto; }
+  .reco { border-left:5px solid var(--amber); }
+  .defs td:first-child { white-space:nowrap; font-weight:600; color:var(--navy); width:240px; }
+  .dq { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; font-size:13px; }
+  .dq div { background:var(--bg); border-radius:6px; padding:10px; }
+  .dq b { display:block; font-size:18px; color:var(--navy); }
+  footer { margin-top:18px; font-size:11.5px; color:var(--grey); }
+  .datacheck { border-left:5px solid var(--teal); }
+  .datacheck.issue { border-left-color:var(--red); }
+  .badge.fixed { background:#e6f4f1; color:var(--teal); }
+  .badge.healthy { background:#e6f4f1; color:var(--teal); }
+  .badge.issue { background:#fdecea; color:var(--red); }
+  .ba { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:12px 0 14px; }
+  .ba div { background:var(--bg); border-radius:6px; padding:10px 12px; font-size:12.5px; color:var(--grey); }
+  .ba .from { text-decoration:line-through; color:#98a3b0; font-size:14px; }
+  .ba .to { font-size:20px; font-weight:700; color:var(--navy); }
+  .ba .delta { color:var(--teal); font-weight:700; font-size:12.5px; }
+  .dcnote { font-size:12px; color:var(--grey); margin-top:8px; }
+  td.low { color:var(--red); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Holiday Spend Bonus 2026 - Campaign Readout</h1>
+    <div class="sub">Campaign period Nov 1-30, 2026 vs October pre-period  |  Eligible accounts only  |  Card Marketing Analytics</div>
+  </div>
+  <div style="text-align:right">
+    <span class="badge synthetic">SYNTHETIC DATA</span>
+    <div class="sub">Generated 2026-12-08 06:28 -08:00</div>
+  </div>
+</header>
+
+<div class="headline">The holiday spend bonus worked: eligible test accounts grew qualifying spend 10.7% more than control, adding $470,930 of incremental spend for $45,800 in bonuses. But low-FICO responders breached the risk guardrail.</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">Spend lift</div><div class="value">10.7%</div><div class="note">vs control, Nov over Oct</div></div>
+  <div class="kpi"><div class="label">Incremental spend</div><div class="value">$470,930</div><div class="note">$123 per eligible account</div></div>
+  <div class="kpi"><div class="label">Return on bonus</div><div class="value">10.3x</div><div class="note">spend per bonus dollar</div></div>
+  <div class="kpi alert"><div class="label">Risk guardrail</div><div class="value">BREACH</div><div class="note">LOW FICO (&lt;660)</div></div>
+  <div class="kpi"><div class="label">Response rate</div><div class="value">29.4%</div><div class="note">1,128 of 3,842 eligible</div></div>
+  <div class="kpi"><div class="label">Engaged customers</div><div class="value">916</div><div class="note">81% of enrolled hit $500</div></div>
+  <div class="kpi"><div class="label">Bonus cost</div><div class="value">$45,800</div><div class="note">$50 per engaged customer</div></div>
+  <div class="kpi"><div class="label">Excluded as ineligible</div><div class="value">185</div><div class="note">failed PDF rules E1-E3</div></div>
+</div>
+
+<section class="datacheck ">
+  <h2>Data check <span class="badge fixed">FIXED</span></h2>
+  <div class="commentary">The Black Friday to Cyber Monday loads ran at 66.3% to 77.7% of normal volume because the online (AUTH_CNP) processor file missed the nightly cutoff. Loading the 4 late files into the lab recovered the missing spend: 916 customers earned the bonus, not 885, and incremental spend is $470,930, not $436,042.</div>
+  <div class='ba'><div>Customers who earned the bonus<div class='from'>885</div><div class='to'>916</div><div class='delta'>+31</div></div><div>Total incremental spend<div class='from'>$436,042</div><div class='to'>$470,930</div><div class='delta'>+$34,889</div></div><div>Spend lift<div class='from'>10.5%</div><div class='to'>10.7%</div><div class='delta'>+0.3 pts</div></div><div>Return on bonus<div class='from'>9.9x</div><div class='to'>10.3x</div><div class='delta'>+0.4x</div></div></div><div class='tablewrap'><table><thead><tr><th>Date</th><th class='num'>Rows in production</th><th class='num'>% of normal</th><th>Nightly load</th><th class='num'>Late rows added</th><th class='num'>Combined</th></tr></thead><tbody><tr><td>2026-11-27</td><td class='num'>435,619</td><td class='num low'>66.3%</td><td>AUTH_CNP PARTIAL</td><td class='num'>219,487</td><td class='num'>655,106</td></tr><tr><td>2026-11-28</td><td class='num'>435,853</td><td class='num low'>69.7%</td><td>AUTH_CNP PARTIAL</td><td class='num'>219,685</td><td class='num'>655,538</td></tr><tr><td>2026-11-29</td><td class='num'>436,940</td><td class='num low'>73.6%</td><td>AUTH_CNP PARTIAL</td><td class='num'>220,209</td><td class='num'>657,149</td></tr><tr><td>2026-11-30</td><td class='num'>436,926</td><td class='num low'>77.7%</td><td>AUTH_CNP PARTIAL</td><td class='num'>219,096</td><td class='num'>656,022</td></tr></tbody></table></div><div class='dcnote'>Fix: 4 late AUTH_CNP files (878,477 rows) loaded into the lab table LATE_ARRIVING_TRANSACTIONS; 4,864 of them belong to campaign accounts. Production was not modified. Follows docs/pipeline_flow.md section 5; drop the table once data engineering backfills.</div>
+</section>
+
+<section>
+  <h2>Spend: test vs control</h2>
+  <div class="commentary">Test accounts went from $1,108 to $1,269 per account while control rose from $1,105 to $1,143. After removing the seasonal lift seen in control, the offer added $123 per eligible account.</div>
+  <div class="bars">
+    <div>Test - October</div><div class='track'><div class='fill test' style='width:87.4%'></div></div><div class='num' style='text-align:right'>$1,108</div>
+    <div>Test - November</div><div class='track'><div class='fill test' style='width:100.0%'></div></div><div class='num' style='text-align:right'>$1,269</div>
+    <div>Control - October</div><div class='track'><div class='fill control' style='width:87.1%'></div></div><div class='num' style='text-align:right'>$1,105</div>
+    <div>Control - November</div><div class='track'><div class='fill control' style='width:90.1%'></div></div><div class='num' style='text-align:right'>$1,143</div>
+  </div>
+</section>
+
+<div class="two">
+  <section>
+    <h2>Channel performance</h2>
+    <div class="commentary">App push drove the highest response rate at 38.9%, ahead of email at 28.1% and direct mail at 18.1%. App push also produced the most engaged customers (416).</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Channel</th><th class="num">Eligible</th><th class="num">Enrolled</th><th>Response rate</th><th class="num">Engaged</th><th class="num">Bonus cost</th></tr></thead>
+      <tbody><tr><td>APP</td><td class='num'>1,338</td><td class='num'>521</td><td><span class='bar' style='width:110px'></span> 38.9%</td><td class='num'>416</td><td class='num'>$20,800</td></tr><tr><td>EMAIL</td><td class='num'>1,537</td><td class='num'>432</td><td><span class='bar' style='width:79px'></span> 28.1%</td><td class='num'>338</td><td class='num'>$16,900</td></tr><tr><td>MAIL</td><td class='num'>967</td><td class='num'>175</td><td><span class='bar' style='width:51px'></span> 18.1%</td><td class='num'>162</td><td class='num'>$8,100</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Risk guardrail <span class="badge breach">BREACH</span></h2>
+    <div class="commentary">Low-FICO responders reached a 10.6% new 30+ DPD rate versus 5.0% for control, a 2.1x ratio that breaches the 1.5x guardrail. Their utilization averaged 68% versus 50% for control. Higher-FICO responders were well within the guardrail at 0.5x.</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>FICO tier</th><th class="num">Responder new 30+ DPD</th><th class="num">Control</th><th class="num">Ratio</th><th class="num">Util. resp / ctrl</th><th>Status</th></tr></thead>
+      <tbody><tr><td>LOW FICO (&lt;660)</td><td class='num'>10.6%</td><td class='num'>5.0%</td><td class='num'>2.1x</td><td class='num'>68% / 50%</td><td><span class="badge breach">BREACH</span></td></tr><tr><td>HIGHER FICO (660+)</td><td class='num'>0.6%</td><td class='num'>1.3%</td><td class='num'>0.5x</td><td class='num'>26% / 20%</td><td><span class="badge ok">OK</span></td></tr></tbody>
+    </table></div>
+    <div class="sub" style="margin-top:8px">Breach rule (PDF section 6): responder rate more than 1.5x the control rate in any FICO tier.</div>
+  </section>
+</div>
+
+<section class="reco">
+  <h2>Recommendation</h2>
+  <div class="commentary">Scale the offer through app push for higher-FICO customers, and exclude or cap low-FICO accounts in the next wave until risk partners review the 2.1x delinquency signal. Ask data engineering to confirm the AUTH_CNP backfill.</div>
+</section>
+
+<section>
+  <h2>Data quality</h2>
+  <div class="dq">
+    <div><b>2</b>files ingested</div>
+    <div><b>6,178</b>rows loaded</div>
+    <div><b>43</b>rows rejected</div>
+    <div><b>244</b>rows flagged by business rules</div>
+  </div>
+</section>
+
+<section>
+  <h2>Definitions</h2>
+  <div class="sub" style="margin-bottom:8px">Read from semantic view CARD_DB_COLLAB.LAB_REWARDS_BACKUP.CAMPAIGN_SV - the same definitions used for every number above.</div>
+  <table class="defs"><tbody><tr><td>Spend lift %</td><td>PDF 5: incremental spend per account / control November spend per account, in percent</td></tr><tr><td>Incremental spend per account</td><td>PDF 5: (Test Nov - Test Oct) - (Control Nov - Control Oct), qualifying spend per eligible account. Removes seasonal effects that hit both groups.</td></tr><tr><td>Total incremental spend</td><td>PDF 5: incremental spend per account x eligible test accounts</td></tr><tr><td>Return on bonus</td><td>PDF 5: total incremental spend / bonus cost (dollars of spend per bonus dollar)</td></tr><tr><td>Response rate</td><td>PDF 5: enrolled eligible test accounts / eligible test accounts targeted (fraction)</td></tr><tr><td>Engaged customers</td><td>PDF 5: enrolled accounts with 500+ USD qualifying spend within 30 days of enrolling</td></tr><tr><td>Engagement rate</td><td>PDF 5: engaged customers / enrolled accounts (fraction)</td></tr><tr><td>Bonus cost</td><td>PDF 5: 50 USD x engaged customers</td></tr><tr><td>Risk ratio vs control</td><td>PDF 6: responder new 30+ DPD rate / control rate within a FICO tier. Above 1.5 is a guardrail breach.</td></tr><tr><td>Responder new 30+ DPD rate</td><td>PDF 6: share of enrolled accounts, current at launch, that are 30+ DPD on Nov 30 (fraction)</td></tr><tr><td>Ineligible targets</td><td>Targeted accounts that fail eligibility rules E1-E3 (excluded from all other metrics)</td></tr></tbody></table>
+</section>
+
+<footer>
+  All figures computed in Snowflake from CARD_DB_COLLAB.LAB_REWARDS_BACKUP.CAMPAIGN_SV (ingest run BACKUP_RUN). Commentary validated: 28 cited numbers matched the report data. Template campaign_report_template.html v1.0. Synthetic demo data.
+</footer>
+
+</div>
+</body>
+</html>
