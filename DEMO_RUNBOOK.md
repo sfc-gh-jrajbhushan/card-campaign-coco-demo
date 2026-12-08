@@ -2,6 +2,7 @@
 
 All data is synthetic. Account `DEMO_JRAJBHUSHAN` · warehouse `CARD_DEMO_WH` (Small).
 Run Cortex Code from this folder so the project skills in `.cortex/skills/` load.
+Word-for-word presenter script: `TALK_TRACK.md`.
 
 ## Where things live (Capital One naming)
 

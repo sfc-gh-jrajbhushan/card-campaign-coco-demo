@@ -99,7 +99,7 @@ def main():
         "FILE_SECTIONS": "".join(file_section(f) for f in d["files"]),
         "REJECT_ROWS": reject_rows or "<tr><td colspan='4' class='none'>No rejected rows</td></tr>",
         "FOOTER": "All counts read from CARD_DB_COLLAB.LAB_REWARDS.INGEST_LOG and INGEST_REJECTS. "
-                  "Template ingest_summary_template.html v1.0. Synthetic demo data.",
+                  "Template ingest_summary_template.html v2.0. Synthetic demo data.",
     }
     out = TEMPLATE.read_text()
     for k, v in values.items():

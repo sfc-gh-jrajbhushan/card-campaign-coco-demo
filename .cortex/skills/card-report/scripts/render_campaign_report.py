@@ -246,7 +246,7 @@ def main():
         values[f"COMMENTARY_{key.upper()}"] = html.escape(commentary[key])
     values["FOOTER"] = (f"All figures computed in Snowflake from {html.escape(data['semantic_view'])} "
                         f"(ingest run {html.escape(str(ing['run_id']))}). Commentary validated: {checked} cited numbers matched "
-                        f"the report data. Template campaign_report_template.html v1.0. Synthetic demo data.")
+                        f"the report data. Template campaign_report_template.html v2.0. Synthetic demo data.")
 
     out = TEMPLATE.read_text()
     for k, v in values.items():

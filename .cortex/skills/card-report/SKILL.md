@@ -106,4 +106,4 @@ Open the HTML and give a 4-bullet summary: data check result, lift, return on bo
 ## Output
 
 `reports/<OUT>/report_data.json`, `commentary.json`, `campaign_report.html`
-(template `assets/campaign_report_template.html` v1.1 - layout never changes between runs).
+(template `assets/campaign_report_template.html` v2.0, Capital One palette - layout never changes between runs).

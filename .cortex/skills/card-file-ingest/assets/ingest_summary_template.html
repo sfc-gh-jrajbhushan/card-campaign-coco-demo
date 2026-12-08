@@ -4,68 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ingestion Summary - {{RUN_ID}}</title>
-<!-- ingest_summary_template.html v1.0 - layout is fixed; only placeholders change between runs -->
+<!-- ingest_summary_template.html v2.0 - Capital One palette. Layout is fixed; only placeholders change between runs -->
 <style>
-  :root { --navy:#0b2d52; --blue:#1f6fb2; --teal:#1a8a7a; --red:#c0392b; --amber:#b9770e; --grey:#5f6b7a; --line:#dde3ea; --bg:#f5f7fa; }
+  :root {
+    --navy:#004977; --deep:#002b45; --red:#d03027; --sky:#0276b1; --bright:#00a3e0; --ice:#e6f1f7;
+    --green:#1e8a4c; --mint:#e3f4ea; --amber:#f2a900; --sand:#fff6dc; --rose:#fde9e7;
+    --ink:#1b2a38; --grey:#5d6c7b; --line:#d7e2ea; --bg:#f2f6f9;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:#1d2733; background:var(--bg); }
-  .wrap { max-width:1080px; margin:0 auto; padding:28px 32px 40px; }
-  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid var(--navy); padding-bottom:14px; flex-wrap:wrap; gap:8px; }
-  h1 { margin:0; font-size:26px; color:var(--navy); }
+  body { margin:0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+  .hero { background:linear-gradient(120deg, var(--deep) 0%, var(--navy) 55%, var(--sky) 100%); color:#fff; position:relative; overflow:hidden; }
+  .hero { border-bottom:6px solid var(--red); }
+  .eyebrow::after { content:""; display:block; width:56px; height:4px; background:var(--red); border-radius:2px; margin-top:8px; }
+  .hero .wrap { padding-top:30px; padding-bottom:30px; position:relative; z-index:1; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 32px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; }
+  .eyebrow { font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#9fd3f0; }
+  h1 { margin:6px 0 0; font-size:30px; letter-spacing:-.3px; }
+  .hero .sub { color:#d4e6f2; font-size:13px; margin-top:6px; }
   .sub { color:var(--grey); font-size:13px; margin-top:4px; }
-  .badge { display:inline-block; padding:3px 9px; border-radius:11px; font-size:11px; font-weight:700; letter-spacing:.4px; }
-  .badge.synthetic { background:#e8eef5; color:var(--navy); }
-  .badge.OK { background:#e6f4f1; color:var(--teal); }
-  .badge.REPAIRED { background:#e8f0fa; color:var(--blue); }
-  .badge.NEEDS_REVIEW { background:#fdf3e1; color:var(--amber); }
-  .badge.FAILED { background:#fdecea; color:var(--red); }
-  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:20px; }
-  .kpi { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
-  .kpi .label { font-size:12px; color:var(--grey); text-transform:uppercase; letter-spacing:.5px; }
-  .kpi .value { font-size:26px; font-weight:700; color:var(--navy); margin-top:6px; }
-  .kpi.rej .value { color:var(--red); } .kpi.flag .value { color:var(--amber); } .kpi.rep .value { color:var(--blue); }
-  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin-top:16px; }
-  h2 { margin:0 0 4px; font-size:17px; color:var(--navy); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:800; letter-spacing:.5px; }
+  .badge.synthetic { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.4); }
+  .badge.OK { background:var(--mint); color:var(--green); }
+  .badge.REPAIRED { background:var(--ice); color:var(--sky); }
+  .badge.NEEDS_REVIEW { background:var(--sand); color:#9a6b00; }
+  .badge.FAILED { background:var(--rose); color:var(--red); }
+  .kpis { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-top:-26px; position:relative; z-index:2; }
+  @media (max-width:820px) { .kpis { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .kpi { background:#fff; border-radius:12px; padding:16px 18px; box-shadow:0 6px 18px rgba(0,43,69,.12); border-top:5px solid var(--navy); }
+  .kpi .label { font-size:11.5px; color:var(--grey); text-transform:uppercase; letter-spacing:.6px; font-weight:700; }
+  .kpi .value { font-size:30px; font-weight:800; color:var(--navy); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .kpi.read { border-top-color:var(--sky); } .kpi.read .value { color:var(--sky); }
+  .kpi.load { border-top-color:var(--green); } .kpi.load .value { color:var(--green); }
+  .kpi.rep { border-top-color:var(--bright); } .kpi.rep .value { color:var(--bright); }
+  .kpi.flag { border-top-color:var(--amber); } .kpi.flag .value { color:#c48800; }
+  .kpi.rej { border-top-color:var(--red); } .kpi.rej .value { color:var(--red); }
+  main { padding-bottom:40px; }
+  section { background:#fff; border-radius:12px; padding:20px 22px; margin-top:18px; box-shadow:0 2px 8px rgba(0,43,69,.06); border-left:6px solid var(--navy); }
+  h2 { margin:0 0 4px; font-size:18px; color:var(--deep); display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .meta { font-size:13px; color:var(--grey); }
-  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; margin:14px 0; }
-  .flow div { background:var(--bg); border-radius:6px; padding:10px; font-size:12.5px; color:var(--grey); }
-  .flow b { display:block; font-size:20px; color:var(--navy); }
-  .decisions { background:#f8fafc; border-left:4px solid var(--blue); padding:10px 14px; font-size:13.5px; line-height:1.5; margin:10px 0 14px; }
+  .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin:16px 0; border-radius:10px; overflow:hidden; }
+  .flow div { padding:12px 14px; font-size:12.5px; color:rgba(255,255,255,.9); position:relative; }
+  .flow div:nth-child(1) { background:var(--deep); } .flow div:nth-child(2) { background:var(--green); }
+  .flow div:nth-child(3) { background:var(--sky); } .flow div:nth-child(4) { background:#c48800; } .flow div:nth-child(5) { background:var(--red); }
+  .flow b { display:block; font-size:22px; color:#fff; font-variant-numeric:tabular-nums; }
+  .decisions { background:linear-gradient(90deg, var(--ice), #fff); border-left:4px solid var(--bright); border-radius:0 8px 8px 0; padding:11px 15px; font-size:13.5px; line-height:1.55; margin:10px 0 16px; }
+  .decisions b { color:var(--navy); }
   .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
-  .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin:0 0 8px; }
-  .col.rep h3 { color:var(--blue); } .col.flag h3 { color:var(--amber); } .col.rej h3 { color:var(--red); }
-  .item { display:grid; grid-template-columns:1fr 70px; gap:6px; align-items:center; font-size:13px; margin-bottom:6px; }
-  .item .track { grid-column:1 / span 2; background:#eef2f6; height:6px; border-radius:3px; }
-  .item .fill { height:6px; border-radius:3px; }
-  .rep .fill { background:var(--blue); } .flag .fill { background:var(--amber); } .rej .fill { background:var(--red); }
-  .item .n { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+  .col { border-radius:10px; padding:12px 14px; }
+  .col.rep { background:var(--ice); } .col.flag { background:var(--sand); } .col.rej { background:var(--rose); }
+  .col h3 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; margin:0 0 10px; font-weight:800; }
+  .col.rep h3 { color:var(--sky); } .col.flag h3 { color:#9a6b00; } .col.rej h3 { color:var(--red); }
+  .item { display:grid; grid-template-columns:1fr 70px; gap:6px; align-items:center; font-size:13px; margin-bottom:8px; }
+  .item .track { grid-column:1 / span 2; background:rgba(255,255,255,.85); height:8px; border-radius:4px; }
+  .item .fill { height:8px; border-radius:4px; }
+  .rep .fill { background:linear-gradient(90deg, var(--sky), var(--bright)); }
+  .flag .fill { background:linear-gradient(90deg, #e09400, var(--amber)); }
+  .rej .fill { background:linear-gradient(90deg, #a8211a, var(--red)); }
+  .item .n { text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
   .none { font-size:13px; color:var(--grey); font-style:italic; }
+  section.samples { border-left-color:var(--red); }
   table { width:100%; border-collapse:collapse; font-size:12.5px; }
-  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:var(--grey); border-bottom:2px solid var(--line); padding:7px 6px; }
-  td { border-bottom:1px solid var(--line); padding:7px 6px; vertical-align:top; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.5px; color:#fff; background:var(--navy); padding:9px 8px; }
+  th:first-child { border-top-left-radius:8px; } th:last-child { border-top-right-radius:8px; }
+  td { border-bottom:1px solid var(--line); padding:8px; vertical-align:top; }
+  tbody tr:nth-child(even) td { background:#f7fafc; }
   td code { font-size:11.5px; color:#3b4856; word-break:break-all; }
   .tablewrap { overflow-x:auto; }
-  footer { margin-top:18px; font-size:11.5px; color:var(--grey); }
+  footer { margin-top:20px; font-size:11.5px; color:var(--grey); border-top:3px solid var(--red); padding-top:10px; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-<header>
-  <div>
-    <h1>Ingestion Summary</h1>
-    <div class="sub">Run {{RUN_ID}}  |  Standards: CARD_DB_COLLAB.LAB_REWARDS rule functions</div>
+<div class="hero">
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Card Rewards Lab &middot; Data ingestion</div>
+        <h1>Ingestion Summary</h1>
+        <div class="sub">Run {{RUN_ID}}  |  Standards: CARD_DB_COLLAB.LAB_REWARDS rule functions</div>
+      </div>
+      <div style="text-align:right">
+        <span class="badge synthetic">SYNTHETIC DATA</span>
+        <div class="sub">Generated {{GENERATED_AT}}</div>
+      </div>
+    </header>
   </div>
-  <div style="text-align:right">
-    <span class="badge synthetic">SYNTHETIC DATA</span>
-    <div class="sub">Generated {{GENERATED_AT}}</div>
-  </div>
-</header>
+  <div style="height:26px"></div>
+</div>
+
+<main class="wrap">
 
 <div class="kpis">
   <div class="kpi"><div class="label">Files</div><div class="value">{{FILE_COUNT}}</div></div>
-  <div class="kpi"><div class="label">Rows read</div><div class="value">{{ROWS_READ}}</div></div>
-  <div class="kpi"><div class="label">Rows loaded</div><div class="value">{{ROWS_LOADED}}</div></div>
+  <div class="kpi read"><div class="label">Rows read</div><div class="value">{{ROWS_READ}}</div></div>
+  <div class="kpi load"><div class="label">Rows loaded</div><div class="value">{{ROWS_LOADED}}</div></div>
   <div class="kpi rep"><div class="label">Rows repaired</div><div class="value">{{ROWS_REPAIRED}}</div></div>
   <div class="kpi flag"><div class="label">Rows flagged</div><div class="value">{{ROWS_FLAGGED}}</div></div>
   <div class="kpi rej"><div class="label">Rows rejected</div><div class="value">{{ROWS_REJECTED}}</div></div>
@@ -73,9 +106,9 @@
 
 {{FILE_SECTIONS}}
 
-<section>
+<section class="samples">
   <h2>Rejected row samples</h2>
-  <div class="meta" style="margin-bottom:8px">Up to 2 examples per reason. Card numbers are masked; full numbers are never stored. All rejects: LAB_REWARDS.INGEST_REJECTS.</div>
+  <div class="meta" style="margin-bottom:10px">Up to 2 examples per reason. Card numbers are masked; full numbers are never stored. All rejects: LAB_REWARDS.INGEST_REJECTS.</div>
   <div class="tablewrap"><table>
     <thead><tr><th>File</th><th>Row</th><th>Reason</th><th>Original values (masked)</th></tr></thead>
     <tbody>{{REJECT_ROWS}}</tbody>
@@ -84,6 +117,6 @@
 
 <footer>{{FOOTER}}</footer>
 
-</div>
+</main>
 </body>
 </html>
